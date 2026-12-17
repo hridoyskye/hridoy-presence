@@ -558,7 +558,7 @@ private fun PermissionRow(title: String, granted: Boolean, reason: String, onCli
 }
 
 @Composable
-private fun ToolsScreen(navigate: (String) -> Unit) {
+fun ToolsScreen(navigate: (String) -> Unit) {
     Page("Tools", "Choose a feature.") {
         listOf(
             Triple("Game Catalog", Destinations.GAMES, Icons.Filled.VideogameAsset),

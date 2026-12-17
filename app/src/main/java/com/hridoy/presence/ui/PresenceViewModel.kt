@@ -216,18 +216,18 @@ class PresenceViewModel(application: Application) : AndroidViewModel(application
                 message = if (packageName == null) "No recent foreground app found. Grant Usage Access and try again." else null
             )
         }
+    }
 
-        fun setManualPriority(enabled: Boolean) {
-            viewModelScope.launch { settingsStore.setManualPriority(enabled) }
-        }
+    fun setManualPriority(enabled: Boolean) {
+        viewModelScope.launch { settingsStore.setManualPriority(enabled) }
+    }
 
-        fun setAutomaticSwitching(enabled: Boolean) {
-            viewModelScope.launch { settingsStore.setAutomaticSwitching(enabled) }
-        }
+    fun setAutomaticSwitching(enabled: Boolean) {
+        viewModelScope.launch { settingsStore.setAutomaticSwitching(enabled) }
+    }
 
-        fun setDetectionPaused(enabled: Boolean) {
-            viewModelScope.launch { settingsStore.setDetectionPaused(enabled) }
-        }
+    fun setDetectionPaused(enabled: Boolean) {
+        viewModelScope.launch { settingsStore.setDetectionPaused(enabled) }
     }
 
     private suspend fun restoreAccount() {

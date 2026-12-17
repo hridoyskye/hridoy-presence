@@ -46,16 +46,6 @@ jobs:
           DISCORD_CLIENT_ID: ${{ vars.DISCORD_CLIENT_ID }}
         run: gradle --no-daemon testDebugUnitTest assembleDebug
 
-      - name: Run Compose instrumentation smoke test
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          DISCORD_CLIENT_ID: ${{ vars.DISCORD_CLIENT_ID }}
-        with:
-          api-level: 35
-          arch: x86_64
-          target: google_apis
-          script: gradle --no-daemon connectedDebugAndroidTest
-
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -63,3 +53,14 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Run Compose instrumentation smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          DISCORD_CLIENT_ID: ${{ vars.DISCORD_CLIENT_ID }}
+          ANDROID_I_WANT_MY_TCG: "yes"
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          script: gradle --no-daemon connectedDebugAndroidTest

@@ -79,10 +79,12 @@ Official references: [Social SDK overview](https://discord.com/developers/docs/s
 2. Open the completed workflow run, scroll to **Artifacts**, and download `hridoy-presence-debug-apk`.
 3. Extract the ZIP on Android, tap `app-debug.apk`, and approve installation for the browser/files app if Android asks.
 
-The APK is debug-signed for testing, not production release. The workflow runs unit tests and an emulator-based Compose smoke test before uploading. Local builds require JDK 17 and Android SDK 36:
+The APK is debug-signed for testing, not production release. The workflow runs unit tests and an emulator-based Compose smoke test. Local builds require JDK 17 and Android SDK 36:
 
 ```bash
 gradle testDebugUnitTest assembleDebug -PDISCORD_CLIENT_ID=YOUR_APP_ID
 ```
 
 Output: `app/build/outputs/apk/debug/app-debug.apk`. A client ID is not required to compile, but Discord login remains unavailable until configured.
+
+The APK artifact is uploaded immediately after a successful unit-test/build step, before the emulator smoke test runs. A hosted-emulator issue therefore won't prevent downloading a successfully assembled APK.
